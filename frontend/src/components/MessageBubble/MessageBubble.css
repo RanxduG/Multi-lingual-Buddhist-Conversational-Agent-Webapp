@@ -1,0 +1,146 @@
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 4px 0;
+  position: relative;
+}
+
+/* User messages align right */
+.message-row--user {
+  flex-direction: row-reverse;
+}
+
+/* Assistant messages align left */
+.message-row--assistant {
+  flex-direction: row;
+}
+
+/* ---- Avatar ---- */
+.message-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.message-avatar--bot {
+  background-color: var(--bg-active);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+
+.message-avatar--user {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+/* ---- Bubble wrapper ---- */
+.message-bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: calc(100% - 38px);
+  position: relative;
+}
+
+.message-row--user .message-bubble-wrap {
+  align-items: flex-end;
+}
+
+/* ---- Bubble ---- */
+.message-bubble {
+  padding: 10px 14px;
+  line-height: var(--leading-relaxed);
+  font-size: var(--font-base);
+  word-break: break-word;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+/* User bubble: light gray bg, special corner */
+.message-bubble--user {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 16px 16px 4px 16px;
+  color: var(--text-primary);
+}
+
+/* Assistant bubble: no background, just text */
+.message-bubble--assistant {
+  background-color: transparent;
+  border-radius: 16px 16px 16px 4px;
+  color: var(--text-primary);
+  padding-left: 0;
+}
+
+.message-text {
+  margin: 0;
+  font-size: var(--font-base);
+  line-height: var(--leading-relaxed);
+  color: inherit;
+}
+
+/* ---- Streaming cursor ---- */
+.streaming-cursor {
+  display: inline-block;
+  color: var(--text-primary);
+  animation: blink-cursor 1s step-end infinite;
+  margin-left: 1px;
+  font-size: 0.85em;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ---- Copy button ---- */
+.copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--text-tertiary);
+  background: transparent;
+  opacity: 0;
+  transition: opacity var(--transition-fast), color var(--transition-fast),
+    background-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.message-row:hover .copy-btn,
+.copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.copy-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.copy-btn--copied {
+  opacity: 1 !important;
+  color: var(--text-secondary);
+}
+
+/* ---- Loading spinner (used via Icons.js) ---- */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+  animation: spin 0.8s linear infinite;
+}

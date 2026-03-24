@@ -1,0 +1,78 @@
+# ── Environment variables ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# MyPy / Ruff / Pyright caches
+.mypy_cache/
+.ruff_cache/
+.pyright/
+
+# ── Node / React ──────────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/build/
+frontend/.pnp
+frontend/.pnp.js
+frontend/npm-debug.log*
+frontend/yarn-error.log*
+frontend/.eslintcache
+
+# ── ML / Model artefacts ──────────────────────────────────────────────────────
+# Merged model output directory (from merge_lora.py)
+merged-buddhist-llama/
+
+# LoRA adapter checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoint-*/
+
+# ── Qdrant ────────────────────────────────────────────────────────────────────
+qdrant_data/
+qdrant_storage/
+
+# ── MongoDB ───────────────────────────────────────────────────────────────────
+data/db/
+*.bson
+*.ns
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+docker/volumes/
+
+# ── OS / Editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
